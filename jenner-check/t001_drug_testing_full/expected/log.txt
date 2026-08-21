@@ -1,0 +1,79 @@
+NOTE: Option OBS changed to 100.
+NOTE: DATA Work.Initial_study_project1
+
+NOTE: Processing inline DATALINES (20 lines)
+
+NOTE: Read 20 rows from DATALINES.
+NOTE: Wrote Work.Initial_study_project1 (20 rows, 6 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC PRINT data=Work.Initial_study_project1
+
+NOTE: PROC PRINT completed: 20 observations printed, 6 variables
+NOTE: DATA Work.Second_study_project
+
+NOTE: Processing inline DATALINES (20 lines)
+
+NOTE: Read 20 rows from DATALINES.
+NOTE: Wrote Work.Second_study_project (20 rows, 2 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC PRINT data=Work.Second_study_project
+
+NOTE: PROC PRINT completed: 20 observations printed, 2 variables
+NOTE: DATA Drug_A
+
+NOTE: MERGE statement used without BY variables. Performing positional merge (row 1 with row 1, etc.).
+
+NOTE: Read 20 rows from Work.Initial_study_project1.
+NOTE: Read 20 rows from Work.Second_study_project.
+NOTE: Wrote Drug_A (20 rows, 7 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC PRINT data=Drug_A
+
+NOTE: PROC PRINT completed: 20 observations printed, 7 variables
+NOTE: PROC SURVEYSELECT data=Drug_A
+
+NOTE: PROC SURVEYSELECT completed.
+NOTE: PROC PRINT data=Results
+
+NOTE: PROC PRINT completed: 15 observations printed, 8 variables
+NOTE: PROC CORR data=Results
+
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC SGPLOT data=Results
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+NOTE: PROC SGPLOT data=Results
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot1.svg
+NOTE: PROC GLM data=Results
+
+NOTE: ODS plot written: glm_residuals_vs_predicted.spec.json
+NOTE: ODS plot written: glm_residual_histogram_panel.spec.json
+NOTE: ODS plot written: glm_residuals_vs_obs_order.spec.json
+NOTE: ODS plot written: glm_qq_plot.spec.json
+NOTE: PROC GLM ODS Graphics generated.
+NOTE: PROC GLM statement used.
+NOTE: PROC GLM data=Results
+
+WARNING: PROC GLM: the Type III sums of squares are not computed for this design. It has empty cells, so the model has aliased coefficients and the partial sums of squares are not estimable. The Type I (sequential) sums of squares are reported instead.
+NOTE: ODS plot written: glm_residuals_vs_predicted.spec.json
+NOTE: ODS plot written: glm_residual_histogram_panel.spec.json
+NOTE: ODS plot written: glm_residuals_vs_obs_order.spec.json
+NOTE: ODS plot written: glm_qq_plot.spec.json
+NOTE: PROC GLM ODS Graphics generated.
+NOTE: PROC GLM statement used.
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+NOTE: PROC CHART data=Results
+
+NOTE: 15 rows read from dataset 'Results'.
+NOTE: PROC CHART data=Results
+
+NOTE: 15 rows read from dataset 'Results'.
