@@ -1,0 +1,251 @@
+
+  Obs  State  PID  Age  Length_of_Stay  Total_Charge  Initial_Sugar
+    1  NJ       1   34               3             1            118
+    2  NY       2   45               5             2            132
+    3  NJ       3   29               2             1            105
+    4  PA       4   51               6             3            141
+    5  NJ       5   38               4             2            122
+    6  NY       6   62               7             3            150
+    7  PA       7   41               3             1            128
+    8  NJ       8   27               2             1             99
+    9  NY       9   55               6             2            137
+   10  PA      10   33               4             2            115
+   11  NJ      11   47               5             3            144
+   12  NY      12   60               8             3            155
+   13  PA      13   25               2             1            101
+   14  NJ      14   39               3             2            120
+   15  NY      15   44               5             2            130
+   16  PA      16   58               7             3            148
+   17  NJ      17   31               3             1            110
+   18  NY      18   49               6             3            140
+   19  PA      19   36               4             2            119
+   20  NJ      20   53               6             3            143
+
+  Obs  PID  After_Sugar
+    1    1          108
+    2    2          121
+    3    3          100
+    4    4          129
+    5    5          112
+    6    6          138
+    7    7          119
+    8    8           95
+    9    9          126
+   10   10          106
+   11   11          133
+   12   12          142
+   13   13           97
+   14   14          111
+   15   15          118
+   16   16          136
+   17   17          103
+   18   18          128
+   19   19          109
+   20   20          131
+
+  Obs  State  PID  Age  Length_of_Stay  Total_Charge  Initial_Sugar  After_Sugar
+    1  NJ       1   34               3             1            118          108
+    2  NY       2   45               5             2            132          121
+    3  NJ       3   29               2             1            105          100
+    4  PA       4   51               6             3            141          129
+    5  NJ       5   38               4             2            122          112
+    6  NY       6   62               7             3            150          138
+    7  PA       7   41               3             1            128          119
+    8  NJ       8   27               2             1             99           95
+    9  NY       9   55               6             2            137          126
+   10  PA      10   33               4             2            115          106
+   11  NJ      11   47               5             3            144          133
+   12  NY      12   60               8             3            155          142
+   13  PA      13   25               2             1            101           97
+   14  NJ      14   39               3             2            120          111
+   15  NY      15   44               5             2            130          118
+   16  PA      16   58               7             3            148          136
+   17  NJ      17   31               3             1            110          103
+   18  NY      18   49               6             3            140          128
+   19  PA      19   36               4             2            119          109
+   20  NJ      20   53               6             3            143          131
+
+
+The SURVEYSELECT Procedure
+
+Selection Method     SRS
+Input Data Set       Drug_A
+Number of Obs Read   20
+Sample Size          15
+Sampling Weight      1.3333
+
+  Obs  STATE  PID  AGE  LENGTH_OF_STAY  TOTAL_CHARGE  INITIAL_SUGAR  AFTER_SUGAR  SamplingWeight
+    1  NY       2   45               5             2            132          121          1.3333
+    2  NJ       3   29               2             1            105          100          1.3333
+    3  PA       4   51               6             3            141          129          1.3333
+    4  NJ       5   38               4             2            122          112          1.3333
+    5  NY       6   62               7             3            150          138          1.3333
+    6  NJ       8   27               2             1             99           95          1.3333
+    7  NY       9   55               6             2            137          126          1.3333
+    8  NJ      11   47               5             3            144          133          1.3333
+    9  PA      13   25               2             1            101           97          1.3333
+   10  NY      15   44               5             2            130          118          1.3333
+   11  PA      16   58               7             3            148          136          1.3333
+   12  NJ      17   31               3             1            110          103          1.3333
+   13  NY      18   49               6             3            140          128          1.3333
+   14  PA      19   36               4             2            119          109          1.3333
+   15  NJ      20   53               6             3            143          131          1.3333
+
+                    The CORR Procedure
+                 2 Variables:    INITIAL_SUGAR   AFTER_SUGAR
+                    Simple Statistics
+Variable         N      Mean   Std Dev       Sum   Minimum   Maximum
+--------  --------  --------  --------  --------  --------  --------
+INITIAL_SUGAR        15  128.06667  17.56403  1921.00000  99.00000  150.00000
+AFTER_SUGAR          15  118.40000  14.74933  1776.00000  95.00000  138.00000
+AGE                  15   43.33333  11.78175   650.00000  25.00000   62.00000
+   Pearson Correlation Coefficients, N = 15
+          Prob > |r| under H0: Rho=0
+            INITIAL_SUGAR  AFTER_SUGAR
+--------  --------  --------
+AGE        0.96879   0.96966
+            <.0001    <.0001
+                                                   The FREQ Procedure
+
+Table of TOTAL_CHARGE by STATE
+
+Frequency
+Percent
+Row Pct
+Col Pct
+
+TOTAL_CHARGE |        NJ |        NY |        PA |      Total
+-------------+-----------+-----------+-----------+-----------
+1            |         3 |         0 |         1 |          4
+             |     20.00 |      0.00 |      6.67 |      26.67
+             |     75.00 |      0.00 |     25.00 |           
+             |     50.00 |      0.00 |     25.00 |           
+-------------+-----------+-----------+-----------+-----------
+2            |         1 |         3 |         1 |          5
+             |      6.67 |     20.00 |      6.67 |      33.33
+             |     20.00 |     60.00 |     20.00 |           
+             |     16.67 |     60.00 |     25.00 |           
+-------------+-----------+-----------+-----------+-----------
+3            |         2 |         2 |         2 |          6
+             |     13.33 |     13.33 |     13.33 |      40.00
+             |     33.33 |     33.33 |     33.33 |           
+             |     33.33 |     40.00 |     50.00 |           
+-------------+-----------+-----------+-----------+-----------
+Total        |         6 |         5 |         4 |         15
+             |     40.00 |     33.33 |     26.67 |     100.00
+
+     The GLM Procedure      
+  Class Level Information   
+
+Class       Levels  Values  
+--------  --------  --------
+STATE            3  NJ NY PA
+
+Number of Observations Read        15
+Number of Observations Used        15
+
+                            The GLM Procedure                             
+                    Dependent Variable: initial_sugar                     
+
+Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+---------------  --------  --------------  -----------  --------  --------
+Model                   2       819.88333    409.94167      1.41    0.2828
+Error                  12      3499.05000    291.58750                    
+Corrected Total        14      4318.93333                                 
+
+R-Square  Coeff Var   Root MSE  INITIAL_SUGAR Mean
+--------  ---------  ---------  ------------------
+0.189835   13.33363  17.075933          128.066667
+
+Source          DF  Type I SS  Mean Square   F Value    Pr > F
+--------  --------  ---------  -----------  --------  --------
+STATE            2  819.88333    409.94167      1.41    0.2828
+
+Source          DF  Type III SS  Mean Square   F Value    Pr > F
+--------  --------  -----------  -----------  --------  --------
+STATE            2    819.88333    409.94167      1.41    0.2828
+
+        Means for Effect: STATE        
+
+Level          Mean   Std Dev         N
+--------  ---------  --------  --------
+NJ        120.50000  19.35717         6
+NY        137.80000   7.88670         5
+PA        127.25000  21.42234         4
+
+       The GLM Procedure        
+    Class Level Information     
+
+Class           Levels  Values  
+------------  --------  --------
+STATE                3  NJ NY PA
+TOTAL_CHARGE         3  1 2 3   
+
+Number of Observations Read        15
+Number of Observations Used        15
+
+                            The GLM Procedure                             
+                     Dependent Variable: after_sugar                      
+
+Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+---------------  --------  --------------  -----------  --------  --------
+Model                   7      2903.76667    414.82381     20.47    0.0004
+Error                   7       141.83333     20.26190                    
+Corrected Total        14      3045.60000                                 
+
+R-Square  Coeff Var  Root MSE  AFTER_SUGAR Mean
+--------  ---------  --------  ----------------
+0.953430    3.80179  4.501323        118.400000
+
+Source                    DF   Type I SS  Mean Square   F Value    Pr > F
+------------------  --------  ----------  -----------  --------  --------
+TOTAL_CHARGE               2  2744.55000   1372.27500     67.73    <.0001
+STATE                      2    85.21374     42.60687      2.10    0.1927
+TOTAL_CHARGE:STATE         3    74.00292     24.66764      1.22    0.3720
+
+        Means for Effect: STATE        
+
+Level          Mean   Std Dev         N
+--------  ---------  --------  --------
+NJ        112.33333  16.21933         6
+NY        126.20000   7.69415         5
+PA        117.75000  17.95132         4
+
+    Means for Effect: TOTAL_CHARGE     
+
+Level          Mean   Std Dev         N
+--------  ---------  --------  --------
+1          98.75000   3.50000         4
+2         117.20000   6.83374         5
+3         132.50000   3.93700         6
+
+                                                  The MEANS Procedure
+
+ Variable             N            Mean        Std Dev        Minimum         Maximum
+ ------------------------------------------------------------------------------------
+ INITIAL_SUGAR       15     128.0666667     17.5640325     99.0000000     150.0000000
+ AFTER_SUGAR         15     118.4000000     14.7493341     95.0000000     138.0000000
+ ------------------------------------------------------------------------------------
+
+
+Pie chart of INITIAL_SUGAR
+
+   INITIAL_SUGAR        Freq   Percent  Slice
+----------------  ----------  --------  ------------------------------
+             100           4     26.7%  ########
+             120           3     20.0%  ******
+             140           8     53.3%  ++++++++++++++++
+
+
+
+Pie chart of AFTER_SUGAR
+
+     AFTER_SUGAR        Freq   Percent  Slice
+----------------  ----------  --------  ------------------------------
+             100           4     26.7%  ########
+             110           2     13.3%  ****
+             120           2     13.3%  ++++
+             130           5     33.3%  OOOOOOOOOO
+             140           2     13.3%  XXXX
+
+

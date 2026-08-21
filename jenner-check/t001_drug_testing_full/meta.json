@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_drug_testing_full",
+  "source_file": "SAS Drug Testing.sas",
+  "source_blob_sha": "1889fb36d6c5316e162675a514587fbdaaceb916",
+  "source_commit": "5705e02c75aa51a4d27c096203f28f0a44500b64",
+  "notes": "Full pipeline: two PROC IMPORT (xlsx) steps reading a local Windows path not present in the repo were replaced with DATA-step DATALINES mocks matching the same renamed columns (PID/Age/State/Length_of_Stay/Total_Charge/Initial_Sugar and PID/After_Sugar), 20 rows each, values sampled to resemble plausible glucose/demographic readings. PROC SURVEYSELECT sampsize was scaled from 1000 to 15 to fit the 20-row mock population (SRS without replacement can't draw 1000 from 20). Every statement from the merge onward (PROC SURVEYSELECT, PROC CORR, PROC FREQ, PROC SGPLOT x2, PROC GLM x2, PROC MEANS, PROC CHART x2) is unmodified author code."
+}
